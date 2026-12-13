@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#0b1d33"/>
+    </linearGradient>
+    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#79c0ff"/>
+      <stop offset="1" stop-color="#d2a8ff"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3b341"/>
+      <stop offset="1" stop-color="#9e6a03"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="bigglow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#30363d"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="340" rx="16"/></clipPath>
+    <clipPath id="rfclip"><rect x="330" y="236" width="220" height="28"/></clipPath>
+    <clipPath id="pdclip"><rect x="1092" y="140" width="100" height="40"/></clipPath>
+
+    <!-- optical paths -->
+    <path id="armU" d="M250 250 C280 250 290 220 320 220 H560 C590 220 600 250 630 250"/>
+    <path id="armL" d="M250 250 C280 250 290 280 320 280 H560 C590 280 600 250 630 250"/>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="340" fill="url(#bg)"/>
+    <rect width="1200" height="340" fill="url(#dots)" opacity="0.55"/>
+
+    <!-- ===== name ===== -->
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="1.2s" fill="freeze"/>
+      <text x="44" y="78" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="url(#name)">Shenyu Gao</text>
+      <text x="46" y="112" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#8b949e">Microwave Photonics  ·  Integrated Optics</text>
+    </g>
+
+    <!-- ===== waveguide cores (dim) ===== -->
+    <g fill="none" stroke="#1f6feb" stroke-opacity="0.45" stroke-width="5">
+      <path d="M110 250 H250"/>
+      <use href="#armU"/>
+      <use href="#armL"/>
+      <path d="M630 250 H1200"/>
+      <path d="M740 160 H1030"/>
+      <circle cx="800" cy="205" r="38"/>
+    </g>
+
+    <!-- ===== laser ===== -->
+    <rect x="40" y="232" width="70" height="36" rx="6" fill="#161b22" stroke="#7ee8ff" stroke-width="1.5"/>
+    <circle cx="110" cy="250" r="10" fill="#7ee8ff" filter="url(#bigglow)">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <text x="75" y="255" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#7ee8ff">LASER</text>
+
+    <!-- ===== light flowing (dashes move along the guides) ===== -->
+    <g fill="none" stroke="#7ee8ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 14" filter="url(#glow)">
+      <path d="M110 250 H250">
+        <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="0.5s" repeatCount="indefinite"/>
+      </path>
+      <use href="#armU">
+        <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="0.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;0.25;1" dur="1s" repeatCount="indefinite"/>
+      </use>
+      <use href="#armL">
+        <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="0.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.25;1;0.25" dur="1s" repeatCount="indefinite"/>
+      </use>
+      <!-- intensity-modulated output -->
+      <path d="M630 250 H1200">
+        <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="0.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;0.15;1" dur="0.5s" repeatCount="indefinite"/>
+      </path>
+      <!-- dropped channel to the photodetector -->
+      <path d="M740 160 H1030" stroke="#d2a8ff">
+        <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="0.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="1s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <!-- ===== Mach-Zehnder modulator: GSG electrodes + travelling RF ===== -->
+    <g fill="url(#gold)" opacity="0.8">
+      <rect x="330" y="200" width="220" height="10" rx="2"/>
+      <rect x="330" y="240" width="220" height="20" rx="2"/>
+      <rect x="330" y="290" width="220" height="10" rx="2"/>
+    </g>
+    <g clip-path="url(#rfclip)">
+      <path stroke="#f78166" stroke-width="2.5" fill="none" filter="url(#glow)"
+        d="M330 250 q15 -9 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0">
+        <animateTransform attributeName="transform" type="translate" from="-60 0" to="0 0" dur="0.8s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <!-- RF drive coming in from above -->
+    <path d="M330 150 H440 V200" fill="none" stroke="#f78166" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="4 4">
+      <animate attributeName="stroke-dashoffset" from="8" to="0" dur="0.4s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="322" cy="150" r="9" fill="none" stroke="#f78166" stroke-width="2"/>
+    <path d="M316 150 q3 -6 6 0 t6 0" fill="none" stroke="#f78166" stroke-width="1.5"/>
+    <text x="300" y="138" text-anchor="end" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#f78166">RF in</text>
+
+    <!-- ===== microring add-drop filter ===== -->
+    <circle cx="800" cy="205" r="38" fill="none" stroke="#d2a8ff" stroke-width="3.5"
+      stroke-dasharray="50 188.8" stroke-linecap="round" filter="url(#glow)" transform="rotate(90 800 205)">
+      <animate attributeName="stroke-dashoffset" from="0" to="-238.8" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- ===== photodetector + recovered RF ===== -->
+    <rect x="1030" y="142" width="60" height="36" rx="6" fill="#161b22" stroke="#d2a8ff" stroke-width="1.5"/>
+    <rect x="1030" y="142" width="60" height="36" rx="6" fill="#d2a8ff" opacity="0">
+      <animate attributeName="opacity" values="0;0.35;0" dur="1s" repeatCount="indefinite"/>
+    </rect>
+    <text x="1060" y="165" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#d2a8ff">PD</text>
+    <g clip-path="url(#pdclip)">
+      <path stroke="#f78166" stroke-width="2.5" fill="none" filter="url(#glow)"
+        d="M1032 160 q15 -12 30 0 t30 0 t30 0 t30 0 t30 0 t30 0">
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="60 0" dur="0.8s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <text x="1145" y="136" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#f78166">RF out</text>
+
+    <!-- ===== optical spectrum inset: carrier + modulation sidebands ===== -->
+    <g font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="11" fill="#8b949e">
+      <text x="905" y="34">optical spectrum</text>
+      <line x1="905" y1="105" x2="1160" y2="105" stroke="#30363d" stroke-width="1.5"/>
+      <line x1="1032" y1="105" x2="1032" y2="45" stroke="#7ee8ff" stroke-width="4"/>
+      <line x1="982" y1="105" x2="982" y2="80" stroke="#f78166" stroke-width="4">
+        <animate attributeName="y2" values="92;62;92" dur="1s" repeatCount="indefinite"/>
+      </line>
+      <line x1="1082" y1="105" x2="1082" y2="80" stroke="#f78166" stroke-width="4">
+        <animate attributeName="y2" values="92;62;92" dur="1s" repeatCount="indefinite"/>
+      </line>
+      <text x="1032" y="120" text-anchor="middle">λ₀</text>
+    </g>
+
+    <!-- ===== labels ===== -->
+    <g font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#8b949e" text-anchor="middle">
+      <text x="75" y="292">Laser</text>
+      <text x="440" y="322">Mach-Zehnder modulator</text>
+      <text x="800" y="282">Microring filter</text>
+      <text x="1060" y="198">Photodetector</text>
+    </g>
+  </g>
+</svg>

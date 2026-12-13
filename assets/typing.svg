@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 50" width="800" height="50">
+  <defs>
+    <clipPath id="c0"><rect x="0" y="0" height="50" width="0">
+      <animate attributeName="width" values="0;800;800;0;0" keyTimes="0;0.125;0.3;0.333;1" dur="12s" repeatCount="indefinite"/>
+    </rect></clipPath>
+    <clipPath id="c1"><rect x="0" y="0" height="50" width="0">
+      <animate attributeName="width" values="0;0;800;800;0;0" keyTimes="0;0.333;0.458;0.633;0.666;1" dur="12s" repeatCount="indefinite"/>
+    </rect></clipPath>
+    <clipPath id="c2"><rect x="0" y="0" height="50" width="0">
+      <animate attributeName="width" values="0;0;800;800;0" keyTimes="0;0.666;0.791;0.966;1" dur="12s" repeatCount="indefinite"/>
+    </rect></clipPath>
+  </defs>
+  <g font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="22" fill="#58a6ff" text-anchor="middle">
+    <text x="400" y="32" clip-path="url(#c0)">Designing photonic chips with FDTD · FDE · EME</text>
+    <text x="400" y="32" clip-path="url(#c1)">Where microwaves meet light on a chip</text>
+    <text x="400" y="32" clip-path="url(#c2)">Simulate. Optimize. Fabricate.</text>
+  </g>
+</svg>
